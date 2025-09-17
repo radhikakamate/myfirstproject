@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Detection- Blood Group Detection</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+    
+        body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    background: #f8f9fa url('bloodimg.jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #d32f2f, #b71c1c);
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    animation: slideInLeft 0.6s ease;
+}
+.sidebar .logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 20px;
+    margin-bottom: 30px;
+}
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+}
+.sidebar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+.sidebar nav a:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(5px);
+}
+.logout-btn {
+    background: #b71c1c;
+    font-weight: bold;
+    margin-top: auto;
+}
+.logout-btn:hover {
+    background: #9e1c1c;
+}
+
+/* Main Content */
+.content {
+    padding: 20px;
+    width: 100%;
+    margin-left: 270px;
+    animation: fadeIn 0.8s ease;
+}
+
+          
+        .container {
+            width: 50%;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            margin-top: 50px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            color: #c0392b;
+            text-align: center;
+        }
+        input[type="file"], button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        upload-box{
+            border: 1px solid #ccc;
+            padding:20px;
+            background-color: #fff;
+            display: inline-block;
+            margin-bottom:20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        button-box{
+            border: 1px solid #ccc;
+            padding:15px;
+            margin:10px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px;
+
+        }
+        button {
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            font-size: 16px;
+        }
+    
+        button:hover {
+            background-color: #a93226;
+            cursor: pointer;
+        }
+        button:active{
+            transform: scale(0.95);
+            background-color: #660000;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            color: green;
+        }
+        .marquee-container{
+          width: 100%;
+          position:relative;
+          overflow:hidden;
+        }
+        .marquee{
+          position:absolute;
+          white-space:nowrap;
+          animation:marquee 100s linear infinite ;
+        }
+        #marquee1{
+          animation-delay:1000s;
+        }
+        #marquee2{
+        
+          animation-delay: 1099s;
+        }
+        .delayed-marquee{
+          animation-delay:100s;
+        }
+        @keyframes marquee{
+          0%{
+            transform:translateX(100%);
+          }
+          100%{
+            transform:translateX(-100%);
+          }
+          
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+    <div class="logo">
+        <i class="fa-solid fa-droplet"></i>
+         
+        <span>Blood Group Detection</span>
+    </div>
+    <nav>
+        <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="user-info.html" style="background: rgba(255,255,255,0.2);"><i class="fa-solid fa-user"></i> User Info</a>
+        <a href="detection.html"><i class="fa-solid fa-vial"></i> Detection</a>
+        <a href="map.html"><i class="fa-solid fa-map-location-dot"></i> Nearby Blood Banks</a>
+        <a href="history.html"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+        <a href="report.html"><i class="fa-solid fa-file-medical"></i> Reports</a>
+        <a href="index.html" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</aside>
+<main class="content">
+    <div class="Blood Group detection">
+        <a href="dashboard.html" class="home-btn"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        <h2>Detection</h2>
+        <div class="marquee-container">
+          <div class="marquee">
+            <span>The blood you donate gives someone another chance at life</span>
+          </div>
+          <div class="marquee delayed-marquee">
+            <span>Innovation distinguishes between a leader and a follower </span>
+          </div>
+        </div>
+        
+<marquee id="marquee1" behavior="scroll" direction="left" <h2><i class="fa-solid fa-heart-pulse"></i> "The blood you donate gives someone another chance at life "</h2></marquee>
+
+        
+<marquee id="marquee2" behavior="scroll" direction="left" style="animation-delay:3s;"> <h2><i class="fa-solid fa-heart-pulse"></i> "Innovation distinguishes between a leader and a follower "</h2></marquee>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blood Group Detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --bg: #fff5f5;
+      --card: #ffffff;
+      --primary: #ef4444;
+      --accent: #ef4444;
+      --ink: #7f1d1d;
+      --muted: #b91c1c;
+      --ring: rgba(239,68,68,.3);
+      --danger: #ef4444;
+      --shadow: 0 6px 18px rgba(127,29,29,.12);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Poppins, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: grid; place-items: start;
+      padding: 18px;
+      font-size: 14px;
+    }
+
+    /* Push content to the right (avoid sidebar overlap) */
+    .wrap { 
+      width: min(800px, 100%);
+      margin-left: 220px;   /* Adjust this value as per your sidebar width */
+    }
+
+    .header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .header h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+    .header i { font-size: 20px; }
+
+    .groups {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      margin-block: 4px 14px;
+    }
+    .badge {
+      background: var(--card); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 10px;
+      display: grid; place-items: center; gap: 4px; border: 1px solid #fee2e2;
+    }
+    .drop { width: 28px; height: 36px; position: relative; }
+    .drop::before {
+      content: ""; position: absolute; inset: 0; background: var(--primary);
+      clip-path: path("M14 0 C22 9 28 18 28 26 C28 34 22 36 14 36 C6 36 0 34 0 26 C0 18 8 9 14 0 Z");
+      filter: drop-shadow(0 4px 6px rgba(239,68,68,.3));
+    }
+    .badge b { font-weight: 600; font-size: 14px; }
+
+    .card {
+      background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 16px; border: 1px solid #fee2e2;
+    }
+
+    .subtitle { font-weight: 600; color: var(--muted); margin: 2px 0 12px; font-size: 13px; }
+
+    .upload {
+      display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center;
+      border: 1.2px dashed #fca5a5; border-radius: 10px; padding: 10px; background: #fef2f2;
+    }
+    .file-cta { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); font-size: 13px; }
+    .file-cta input { display: none; }
+    .btn {
+      appearance: none; border: 0; outline: 0; cursor: pointer;
+      padding: 8px 14px; border-radius: 10px; background: var(--primary); color: white; font-weight: 600;
+      font-size: 13px;
+      letter-spacing: .2px; box-shadow: 0 4px 12px rgba(239,68,68,.25);
+      transition: transform .05s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:active { transform: translateY(1px) scale(.98); }
+
+    .btn.secondary { background: #7f1d1d; box-shadow: 0 4px 12px rgba(127,29,29,.25); }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    .preview {
+      margin-top: 10px; display: none; grid-template-columns: 64px 1fr; gap: 8px; align-items: center;
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 8px;
+      font-size: 12px;
+    }
+    .preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #fecaca; }
+
+    .boxes { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+    @media (min-width: 720px) { .boxes { grid-template-columns: 1fr 1fr; } }
+
+    .box {
+      border: 1.5px solid #7f1d1d; border-radius: 12px; padding: 16px; background: #fff;
+      min-height: 90px; display: grid; place-items: center; text-align: center; position: relative;
+    }
+    .box h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+    .result-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .pulse { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 18px; }
+    .pulse svg path { stroke: var(--primary); }
+
+    .hint { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .note { margin-top: 6px; font-size: 11px; color: var(--muted); }
+    .ring { box-shadow: 0 0 0 4px var(--ring) inset; }
+    .quote-container {
+      margin-top: 20px;
+      font-size: 16px;
+      color: var(--ink);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .quote-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 15s linear infinite;
+    }
+    @keyframes marquee {
+      0%   { transform: translate(0, 0); }
+      100% { transform: translate(-100%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <i class="fa-solid fa-droplet"></i>
+      <h1>Detection</h1>
+    </div>
+
+    <section class="groups" aria-label="blood groups">
+      <div class="badge" title="A"><div class="drop"></div><b>A</b></div>
+      <div class="badge" title="A-"><div class="drop"></div><b>A-</b></div>
+      <div class="badge" title="B"><div class="drop"></div><b>B</b></div>
+      <div class="badge" title="B-"><div class="drop"></div><b>B-</b></div>
+      <div class="badge" title="AB"><div class="drop"></div><b>AB</b></div>
+      <div class="badge" title="AB-"><div class="drop"></div><b>AB-</b></div>
+      <div class="badge" title="O"><div class="drop"></div><b>O</b></div>
+      <div class="badge" title="o-"><div class="drop"></div><b>o-</b></div>
+
+    </section>
+
+    <section class="card">
+      <h2 style="margin:0 0 4px; font-size:17px;">Blood group detection</h2>
+      <p class="subtitle">Upload an image of your blood sample for detection</p>
+
+      <div class="upload" id="dropzone">
+        <label class="file-cta">
+          <i class="fa-solid fa-folder-open" style="font-size:14px;"></i>
+          <span id="fileLabel">Choose file</span>
+          <input id="fileInput" type="file" accept="image/*" />
+        </label>
+        <button class="btn" id="detectBtn" disabled>
+          <i class="fa-solid fa-microscope" style="font-size:13px;"></i>&nbsp; Detect
+        </button>
+      </div>
+      <div class="hint">No file chosen</div>
+
+      <div class="preview" id="preview">
+        <img id="thumb" alt="preview" />
+        <div>
+          <div style="font-weight:600" id="fname"></div>
+          <div class="note">This is a UI demo. Replace with your model/endpoint.</div>
+        </div>
+      </div>
+<marquee> 
+  <marquee id="marquee1" behavior="scroll" direction="left" <h2><i class="fa-solid fa-heart-pulse"></i> " Be a hero in someone's story-donate blood"</h1></marquee>
+<marquee id="marquee1" behavior="scroll" direction="left" <h2><i class="fa-solid fa-heart-pulse"></i> "someone's blood type may be rare but kindness should be universe"</h2></marquee>
+  <h2><i class="fa-solid fa-heart-pulse"></i> An A must be earred by 4 patient</h2></marquee>
+</marquee>
+      <div class="boxes">
+        <div class="box" id="resultBox">
+          <div>
+            <h3>Result</h3>
+            <div class="result-value" id="resultValue">—</div>
+          </div>
+          <div class="pulse" aria-hidden="true">
+            <svg viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 20 H20 L30 5 L40 30 L50 15 L60 32 L70 10 L80 28 L90 14 L100 22 L120 22" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="box" id="downloadBox">
+          <div>
+            <h3>Download</h3>
+            <button class="btn secondary" id="downloadBtn" disabled>
+              <i class="fa-solid fa-download" style="font-size:13px;"></i>&nbsp; Save
+            </button>
+            <div class="hint">Enabled after detection</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileLabel = document.getElementById('fileLabel');
+    const detectBtn = document.getElementById('detectBtn');
+    const resultValue = document.getElementById('resultValue');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const preview = document.getElementById('preview');
+    const thumb = document.getElementById('thumb');
+    const fname = document.getElementById('fname');
+    const dropzone = document.getElementById('dropzone');
+
+    fileInput.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      const hint = document.querySelector('.hint');
+      if (file) {
+        fileLabel.textContent = 'Change file';
+        hint.textContent = file.name;
+        detectBtn.disabled = false;
+
+        detectBtn.classList.add('ring');
+
+        const reader = new FileReader();
+        reader.onload = (e) => { thumb.src = e.target.result; };
+        reader.readAsDataURL(file);
+        preview.style.display = 'grid';
+        fname.textContent = file.name + ` — ${(file.size/1024).toFixed(1)} KB`;
+      } else {
+        fileLabel.textContent = 'Choose file';
+        hint.textContent = 'No file chosen';
+        detectBtn.disabled = true;
+        preview.style.display = 'none';
+      }
+    });
+
+    ['dragenter','dragover'].forEach(evt => dropzone.addEventListener(evt, e=>{e.preventDefault(); dropzone.classList.add('ring')}));
+    ['dragleave','drop'].forEach(evt => dropzone.addEventListener(evt, e=>{e.preventDefault(); dropzone.classList.remove('ring')}));
+    dropzone.addEventListener('drop', (e)=>{
+      const file = e.dataTransfer.files?.[0];
+      if (file) { fileInput.files = e.dataTransfer.files; fileInput.dispatchEvent(new Event('change')); }
+    });
+
+    detectBtn.addEventListener('click', async () => {
+      if (detectBtn.disabled) return;
+      detectBtn.disabled = true;
+      const originalText = detectBtn.innerHTML;
+      detectBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>&nbsp; Detecting…';
+
+      await new Promise(r => setTimeout(r, 1200));
+
+      const file = fileInput.files?.[0];
+      const groups = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+      let idx = 0;
+      if (file?.name) {
+        for (const ch of file.name) idx = (idx + ch.charCodeAt(0)) % groups.length;
+      }
+      const predicted = groups[idx];
+
+      resultValue.textContent = predicted;
+      document.getElementById('resultBox').classList.add('ring');
+      downloadBtn.disabled = false;
+
+      detectBtn.innerHTML = originalText;
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (downloadBtn.disabled) return;
+      const text = Blood Group Detection Result\n------------------------------\nResult: ${resultValue.textContent}\nDate: ${new Date().toLocaleString()}\n;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = blood-group-result-${Date.now()}.txt;
+      document.body.appendChild(a); a.click();
+      a.remove(); URL.revokeObjectURL(url);
+      document.getElementById('downloadBox').classList.add('ring');
+    });
+
+    // Code for quotes marquee
+    const quotes = [
+      "The best way to predict the future is to create it.",
+      "Innovation distinguishes between a leader and a follower.",
+      "The only way to do great work is to love what you do.",
+      "Strive not to be a success, but rather to be of value.",
+      "Success is not final, failure is not fatal: it is the courage to continue that counts."
+    ];
+    let currentQuoteIndex = 0;
+    const quoteDisplay = document.getElementById("quoteDisplay");
+
+    function changeQuote() {
+      quoteDisplay.textContent = quotes[currentQuoteIndex];
+      currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+    }
+const marquee1 = document.getElementById('marquee1');
+const marquee2 = document.getElementById('marquee2');
+
+marquee1.style.animation = 'marquee 10s linear forwards';
+
+setTimeout(() => {
+  marquee1.style.display = 'none';
+  marquee2.style.display = 'block';
+  marquee2.style.animation = 'marquee 100s linear infinite';
+}, 10000); // 10000ms = 10s
+
+// Add the animation CSS
+const style = document.createElement('style');
+style.innerHTML = `
+  @keyframes marquee {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+  .marquee {
+    position: absolute;
+    white-space: nowrap;
+  }
+`;
+document.head.appendChild(style);
+    // Change the quote every 3 seconds (3000 milliseconds)
+    setInterval(changeQuote, 3000);
+
+    // Initial call to display the first quote
+    changeQuote();
+  </script>
+</body>
+</html>
+
+</body>
+</html>
+
+
